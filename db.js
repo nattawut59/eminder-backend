@@ -7,7 +7,14 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || "3p54cy3yhiaUCy7.root",
   password: process.env.DB_PASSWORD || "7RJrhMOmQodifVDZ",
   database: process.env.DB_NAME || "reminder_db",
-  connectionLimit: 10,
+  ssl: {
+    
+    rejectUnauthorized: true,
+  },
+
+  waitForConnections: true,
+  connectionLimit: 5,
+  queueLimit: 0,
 });
 
 module.exports = pool;
